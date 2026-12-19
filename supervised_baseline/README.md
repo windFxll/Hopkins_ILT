@@ -67,10 +67,13 @@ python supervised_baseline/evaluate.py --split test --limit 100
   - `examples/example_test_XXXXX.png`：4 组可视化样例（左到右：layout 黑白、
     GT mask 黑白、pred mask 黑白、差图；差图中黑=两者都是 feature，
     红=仅 GT，蓝=仅预测）
+- **预训练 checkpoint（随仓库提交）**：`models/unet_base32_best.pt`（约 30 MB，
+  epoch 16，val IoU 0.7128 / Dice 0.8316；SHA256
+  `7e4446923505c8907bb847bdd4a61e6b291451a811dd9af7ab1c4a5e3d10ed64`）。
 - **训练产物**：默认写入 `runs/unet_base32/`（已加入 `.gitignore`，不提交）：
-  `best.pt` / `last.pt`（约 31 MB/个，含模型权重、模型配置、训练参数）。
-  重新运行 `evaluate.py` 默认把 `eval_{split}.json` 和示例图写到 checkpoint
-  所在目录（`--out` 可指定路径）。
+  `best.pt` / `last.pt`。重新训练后可用 `--checkpoint` 指定权重；
+  `evaluate.py` 默认加载 `models/unet_base32_best.pt`，评估结果写到
+  `results/eval_{split}.json` 和 `results/examples/`（`--out` 可指定路径）。
 
 ## Test 结果摘要（1,000 张，best epoch 16）
 

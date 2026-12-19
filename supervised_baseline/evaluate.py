@@ -43,7 +43,7 @@ def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint",
                         type=Path,
-                        default=HERE / "runs" / "unet_base32" / "best.pt")
+                        default=HERE / "models" / "unet_base32_best.pt")
     parser.add_argument("--split", choices=["val", "test"], default="test")
     parser.add_argument("--split-json", type=Path, default=DEFAULT_SPLIT)
     parser.add_argument("--layout-root", type=Path, default=DEFAULT_LAYOUT_ROOT)
@@ -54,7 +54,7 @@ def parse_args():
     parser.add_argument("--examples", type=int, default=4,
                         help="number of visual examples to save (0 = none)")
     parser.add_argument("--out", type=Path, default=None,
-                        help="metrics json path (default: next to checkpoint)")
+                        help="metrics json path (default: results/eval_{split}.json)")
     parser.add_argument("--device", default=None)
     return parser.parse_args()
 
@@ -105,6 +105,8 @@ def _save_example(path: Path, layout: np.ndarray, gt_mask: np.ndarray,
 
 def main():
     args = parse_args()
+    if args.out is None:
+        args.out = HERE / "results" / f"eval_{args.split}.json"
     device = torch.device(
         args.device if args.device is not None
         else ("cuda:0" if torch.cuda.is_available() else "cpu"))

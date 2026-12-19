@@ -130,6 +130,8 @@ supervised_baseline/
 ├─ splits.json             # 8000/1000/1000 划分（0-based）
 ├─ README.md               # 使用说明
 ├─ REPORT.md               # 本报告
+├─ models/
+│  └─ unet_base32_best.pt  # 最优 checkpoint（epoch 16，约 30 MB）
 └─ results/                # 本次 baseline 的关键结果快照
    ├─ eval_test.json       # test 指标（机器可读）
    ├─ history.jsonl        # 每 epoch 训练/验证记录
@@ -151,6 +153,8 @@ python supervised_baseline/train_unet.py
 python supervised_baseline/evaluate.py --split test
 ```
 
-注：checkpoint `best.pt`（约 30 MB）保留在本地
-`supervised_baseline/runs/unet_base32/best.pt`，未上传 GitHub（`runs/`
-已在 `.gitignore` 中忽略）；使用同一份数据运行训练脚本即可复现。
+注：最优 checkpoint（约 30 MB，epoch 16，val IoU 0.7128）已随仓库提交在
+`supervised_baseline/models/unet_base32_best.pt`（SHA256
+`7e4446923505c8907bb847bdd4a61e6b291451a811dd9af7ab1c4a5e3d10ed64`），
+`evaluate.py` 默认加载该权重；`runs/` 下的训练日志与 `last.pt` 仍在
+`.gitignore` 中。
