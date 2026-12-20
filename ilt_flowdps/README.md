@@ -1,5 +1,8 @@
 # SOCS / Proxy ILT and Flow benchmarks
 
+多方法配对实验、跨光源评价、掩模扰动重印及 Shot Count 见 [PAPER.md](PAPER.md)。
+权重通过外部目录提供，默认只进行 CPU 预检。
+
 独立的 ILT 实验包，不依赖 CT 代码。使用同一个目标版图，对比 SOCS / Proxy 下的
 TV、小波、拉普拉斯 Adam 优化，以及实验性的 FlowDPS / FlowLPS / FlowSGS。
 全部方法输出的二值 mask 都交给同一个 Proxy 重新前向，生成统一指标与可视化。

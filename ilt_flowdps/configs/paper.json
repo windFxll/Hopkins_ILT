@@ -1,0 +1,25 @@
+{
+  "nominal": {
+    "proxy_tv": [24, 33, 60, 100, 150],
+    "socs_tv": [24, 60],
+    "regression_tv": [0, 24, 60],
+    "bbdm_nfe": [1, 2],
+    "bbdm_tv": [0, 24, 60],
+    "sft_nfe": [4, 6, 8, 10],
+    "sft_post_tv": [0, 9, 36]
+  },
+  "transfer_sources": {
+    "A": [0.6, 0.9],
+    "B": [0.4, 0.9],
+    "C": [0.2, 0.7]
+  },
+  "transfer_tv": 24,
+  "flow_steps": 8,
+  "inner_steps": 3,
+  "save_every": 10,
+  "trace_cuts": [60, 100],
+  "shot_size": 256,
+  "shot_timeout": 30,
+  "bootstrap_repeats": 10000,
+  "bootstrap_seed": 42
+}
