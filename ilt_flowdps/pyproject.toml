@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "SOCS/Proxy ILT regularization and experimental rectified-flow posterior samplers"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["torch>=2.1", "numpy", "scipy", "matplotlib", "pillow", "tqdm",
+dependencies = ["torch>=2.1", "numpy", "scipy>=1.9", "matplotlib", "pillow", "tqdm",
     "hopkins", "ilt", "hopkins_surrogate"]
 
 [project.scripts]
@@ -16,8 +16,16 @@ ilt-flowdps-sft = "ilt_flowdps.training.sft:main"
 ilt-flowdps-inspect-data = "ilt_flowdps.data.inspect:main"
 ilt-flowdps-benchmark = "ilt_flowdps.benchmark.cli:main"
 ilt-flowdps-compare = "ilt_flowdps.benchmark.compare_sft:main"
+ilt-flowdps-paper = "ilt_flowdps.benchmark.paper:main"
+ilt-flowdps-shot-count = "ilt_flowdps.benchmark.score_shots:main"
 ilt-flowdps-tv-trace = "ilt_flowdps.benchmark.trace_proxy_tv:main"
+
+[project.optional-dependencies]
+bbdm = ["einops", "omegaconf"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["ilt_flowdps*"]
+include = ["ilt_flowdps*", "bbdm_ilt*"]
+
+[tool.setuptools.package-data]
+bbdm_ilt = ["upstream.json"]
